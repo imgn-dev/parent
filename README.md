@@ -422,7 +422,7 @@ API documentation through `javadoc.gaia.link`, at the version it depends on:
 
 ```xml
 <properties>
-  <javadoc.gaia.link>https://imgn-dev.github.io/gaia/api/${gaia.version}</javadoc.gaia.link>
+  <javadoc.gaia.link>https://imgn.dev/gaia/api/${gaia.version}</javadoc.gaia.link>
 </properties>
 ```
 
