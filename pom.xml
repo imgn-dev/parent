@@ -313,6 +313,23 @@
           </execution>
         </executions>
       </plugin>
+
+      <!-- Every build packages the sources beside the jar, so that a project
+           that depends on a snapshot can read and debug them. It costs next to
+           nothing, unlike the Javadoc jar, which only a release builds. A
+           module without main sources, or with pom packaging, gets none. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <goals>
+              <goal>jar-no-fork</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
 
     <pluginManagement>
@@ -946,18 +963,6 @@
                     </requireProperty>
                   </rules>
                 </configuration>
-              </execution>
-            </executions>
-          </plugin>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-source-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>attach-sources</id>
-                <goals>
-                  <goal>jar-no-fork</goal>
-                </goals>
               </execution>
             </executions>
           </plugin>

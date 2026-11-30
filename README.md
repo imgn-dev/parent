@@ -301,6 +301,20 @@ leave no trace in bytecode and so always look unused, and the JUnit artifacts,
 because depending on the `junit-jupiter` aggregate while importing from
 `junit-jupiter-api` is the idiomatic usage.
 
+## Sources jar
+
+Every build packages a `-sources` jar beside the jar, and `install` and `deploy`
+take it along. A project that depends on a snapshot of another one can then read
+and debug its sources, and the IDE shows its Javadoc from them. A module without
+main sources, or with `pom` packaging, gets none.
+
+The `-javadoc` jar is slow to build and fails on a documentation warning, so
+only the `release` profile builds it. For one locally:
+
+```bash
+./mvnw javadoc:jar install
+```
+
 ## Full and fast builds
 
 A bare `./mvnw` runs `clean verify`, the full build: every gate above, the tests
@@ -511,6 +525,7 @@ palantir emits is the house style.
 | `javadoc-extra-args` | builds green — a custom block tag registered through the property |
 | `javadoc-gaia-link` | builds green, and its javadoc links gaia's types to gaia's published documentation |
 | `default-goal` | builds green with no goal given, and its log shows `clean` and `verify` ran |
+| `sources-jar` | builds green, and a `-sources` jar with the class's source is beside the jar |
 | `test-jdk` | builds green with `-Dtest.jdk`, and its log shows surefire used the toolchain |
 | `fast-skips-tests` | **fails** on a failing test, then builds green with `-Pfast` |
 | `fast-skips-checkstyle` | **fails** on a magic number, then builds green with `-Pfast` |
@@ -775,7 +790,7 @@ Locally the equivalent is:
 ./mvnw -Prelease deploy
 ```
 
-The `release` profile attaches sources and javadoc, signs with GPG, publishes
+The `release` profile attaches the javadoc, signs with GPG, publishes
 via the Central plugin, and turns on enforcement that rejects `SNAPSHOT`
 versions and dependencies. During normal development those release-only rules
 are skipped by the auto-activated `dev-defaults` profile. `autoPublish` is
