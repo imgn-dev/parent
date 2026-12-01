@@ -110,8 +110,10 @@ jobs:
           MAVEN_PASSWORD: ${{ secrets.CENTRAL_TOKEN_PASSWORD }}
           MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         # -Prelease attaches sources and javadoc, signs with GPG, and hands the
-        # bundle to central-publishing-maven-plugin. autoPublish is false, so the
-        # deployment waits in the Central portal for a human to release it.
+        # bundle to central-publishing-maven-plugin. autoPublish is true and
+        # waitUntil is published: Central publishes the deployment as soon as it is
+        # valid, and this step ends only once it is published, so the release is
+        # tagged only then.
         #
         # invoker.skip: the Verify step above already ran every integration test.
         # Running them again here would fork child builds while the release

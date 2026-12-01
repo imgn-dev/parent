@@ -11,9 +11,9 @@
 #
 # They arrive in the portal as ONE deployment, so they are published together.
 #
-# Safe to re-run: every step detects what is already done and skips it. Nothing
-# becomes public until you press Publish in the Central portal, which this
-# script cannot and does not do for you.
+# Safe to re-run: every step detects what is already done and skips it. The
+# release workflow publishes the deployment as soon as Central validates it:
+# there is no manual step, and no going back.
 #
 # Usage:  scripts/publish.sh [releaseVersion] [nextVersion]
 #         scripts/publish.sh 2026-08 2026-09
@@ -305,7 +305,7 @@ run_release() {
     info "                  be.imgn.parent:bom-parent  (the BOM's parent)"
     info "                  be.imgn.parent:bom         (version catalogue)"
     info 'This publishes signed artifacts to Central, tags the commit and pushes.'
-    info 'Nothing becomes public until you press Publish in the portal.'
+    info 'Central publishes them as soon as it validates them: there is no going back.'
     confirm 'Start the release workflow?'
 
     gh workflow run release.yml --repo "$REPO" \
@@ -324,13 +324,12 @@ run_release() {
 
     ok "watching run $id"
     if gh run watch "$id" --repo "$REPO" --exit-status --interval 15; then
-        bold 'Published to the staging area'
+        bold 'Published to Maven Central'
         info "Open $PORTAL"
-        info 'Expect ONE deployment holding three components:'
+        info 'It holds ONE deployment of three components:'
         info "  be.imgn.parent:parent:$RELEASE_VERSION       pom, config jar"
         info "  be.imgn.parent:bom-parent:$RELEASE_VERSION   pom only"
         info "  be.imgn.parent:bom:$RELEASE_VERSION          pom only"
-        info 'Inspect the uploaded files first — that button is the point of no return.'
     else
         die "Run $id failed. Inspect it with: gh run view $id --repo $REPO --log-failed"
     fi

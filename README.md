@@ -794,7 +794,9 @@ The `release` profile attaches the javadoc, signs with GPG, publishes
 via the Central plugin, and turns on enforcement that rejects `SNAPSHOT`
 versions and dependencies. During normal development those release-only rules
 are skipped by the auto-activated `dev-defaults` profile. `autoPublish` is
-false, so a deployment waits in the Central portal for a human to release it.
+true and `waitUntil` is `published`: Central publishes a deployment as soon as it
+is valid, and the deploy waits until it is published, for up to an hour, so a
+release is tagged only once it is on Central. Nothing can then be withdrawn.
 
 **`maven-release-plugin` is deliberately not configured at all.**
 `release:prepare` rewrites `<version>` but knows nothing about
