@@ -82,7 +82,7 @@
          README: from JDK 26 it warns that self-attachment is going away, and
          the fix belongs in the consuming module because it collides with
          JaCoCo. -->
-    <mockito.version>5.24.0</mockito.version>
+    <mockito.version>5.25.0</mockito.version>
     <!-- Must equal antlr4.version in ../pom.xml. The runtime managed below and
          the antlr4-maven-plugin in the parent's pluginManagement are a matched
          pair, and a runtime that disagrees with the plugin that generated the

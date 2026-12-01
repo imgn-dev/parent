@@ -25,7 +25,7 @@ be able to take *without* taking the build configuration. See
 ```
 
 Builds go through the wrapper, never a locally installed `mvn`, so everyone runs
-the same Maven. It is pinned to the latest stable release, `3.10.0` — the same
+the same Maven. It is pinned to the latest stable release, `3.10.2` — the same
 value as the enforcer floor `${minimum.maven.version}`, so the pinned Maven can
 never be older than the minimum the build demands.
 

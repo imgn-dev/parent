@@ -38,7 +38,7 @@
     <project.build.outputTimestamp>2026-11-01T16:39:47Z</project.build.outputTimestamp>
 
     <java.release>25</java.release>
-    <minimum.maven.version>3.10.0</minimum.maven.version>
+    <minimum.maven.version>3.10.2</minimum.maven.version>
 
     <!-- Base package NullAway enforces null-safety on; override in a child that
          lives elsewhere. -->
@@ -111,7 +111,7 @@
     <antlr4.version>4.13.2</antlr4.version>
 
     <!-- Tool versions -->
-    <checkstyle.version>14.4.0</checkstyle.version>
+    <checkstyle.version>14.5.0</checkstyle.version>
     <errorprone.version>2.53.0</errorprone.version>
     <nullaway.version>0.14.3</nullaway.version>
     <palantir-java-format.version>2.103.0</palantir-java-format.version>
@@ -134,8 +134,8 @@
     <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
     <maven-wrapper-plugin.version>3.3.4</maven-wrapper-plugin.version>
     <maven-invoker-plugin.version>3.10.1</maven-invoker-plugin.version>
-    <versions-maven-plugin.version>2.25.2</versions-maven-plugin.version>
-    <exec-maven-plugin.version>3.7.0</exec-maven-plugin.version>
+    <versions-maven-plugin.version>2.25.3</versions-maven-plugin.version>
+    <exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
     <pitest-maven.version>1.30.2</pitest-maven.version>
     <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
     <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
