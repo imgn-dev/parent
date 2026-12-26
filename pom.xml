@@ -38,7 +38,7 @@
     <project.build.outputTimestamp>2026-12-01T15:16:24Z</project.build.outputTimestamp>
 
     <java.release>25</java.release>
-    <minimum.maven.version>3.10.2</minimum.maven.version>
+    <minimum.maven.version>3.10.3</minimum.maven.version>
 
     <!-- Base package NullAway enforces null-safety on; override in a child that
          lives elsewhere. -->
@@ -88,6 +88,10 @@
          it. Not a knob. -->
     <imgn.fast.build>false</imgn.fast.build>
 
+    <!-- Whether requirePluginVersions refuses a SNAPSHOT plugin: off by the
+         dev-defaults profile, on again by the release profile. Not a knob. -->
+    <imgn.ban.snapshot.plugins>true</imgn.ban.snapshot.plugins>
+
     <!-- Version of this POM's own "config" jar, which carries the Checkstyle
          ruleset. It must equal <version> above, and ${project.version}
          cannot be used: in an inherited plugin dependency that expression resolves
@@ -112,7 +116,7 @@
 
     <!-- Tool versions -->
     <checkstyle.version>14.5.0</checkstyle.version>
-    <errorprone.version>2.53.0</errorprone.version>
+    <errorprone.version>2.54.0</errorprone.version>
     <nullaway.version>0.14.3</nullaway.version>
     <palantir-java-format.version>2.103.0</palantir-java-format.version>
 
@@ -120,23 +124,23 @@
     <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
     <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
-    <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
-    <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
+    <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+    <maven-failsafe-plugin.version>3.7.0</maven-failsafe-plugin.version>
     <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
     <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
     <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
-    <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
+    <maven-source-plugin.version>3.5.0</maven-source-plugin.version>
     <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
     <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
     <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
     <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
     <maven-site-plugin.version>3.22.0</maven-site-plugin.version>
     <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
-    <maven-wrapper-plugin.version>3.3.4</maven-wrapper-plugin.version>
+    <maven-wrapper-plugin.version>3.4.0</maven-wrapper-plugin.version>
     <maven-invoker-plugin.version>3.10.1</maven-invoker-plugin.version>
-    <versions-maven-plugin.version>2.25.3</versions-maven-plugin.version>
+    <versions-maven-plugin.version>2.26.0</versions-maven-plugin.version>
     <exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
-    <pitest-maven.version>1.30.2</pitest-maven.version>
+    <pitest-maven.version>1.31.1</pitest-maven.version>
     <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
     <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
     <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
@@ -575,8 +579,12 @@
                   <!-- A released POM must resolve from the configured mirrors
                        alone, never from a repository it declares itself. -->
                   <requireNoRepositories/>
-                  <!-- Nothing may resolve to a floating plugin version. -->
-                  <requirePluginVersions/>
+                  <!-- Nothing may resolve to a floating plugin version. A SNAPSHOT
+                       plugin, such as a sibling project's between releases, is
+                       allowed until a release, like a SNAPSHOT dependency. -->
+                  <requirePluginVersions>
+                    <banSnapshots>${imgn.ban.snapshot.plugins}</banSnapshots>
+                  </requirePluginVersions>
                   <!-- A typo'd -P name fails instead of silently doing nothing. -->
                   <requireProfileIdsExist/>
                 </rules>
@@ -860,6 +868,7 @@
       </activation>
       <properties>
         <skip.release.enforcement>true</skip.release.enforcement>
+        <imgn.ban.snapshot.plugins>false</imgn.ban.snapshot.plugins>
       </properties>
     </profile>
 
@@ -942,6 +951,7 @@
       <id>release</id>
       <properties>
         <skip.release.enforcement>false</skip.release.enforcement>
+        <imgn.ban.snapshot.plugins>true</imgn.ban.snapshot.plugins>
       </properties>
       <build>
         <plugins>

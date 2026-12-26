@@ -25,7 +25,7 @@ be able to take *without* taking the build configuration. See
 ```
 
 Builds go through the wrapper, never a locally installed `mvn`, so everyone runs
-the same Maven. It is pinned to the latest stable release, `3.10.2` — the same
+the same Maven. It is pinned to the latest stable release, `3.10.3` — the same
 value as the enforcer floor `${minimum.maven.version}`, so the pinned Maven can
 never be older than the minimum the build demands.
 
@@ -485,6 +485,10 @@ that way; `src/it/checkstyle-suppresswarnings{,-absent}` is what keeps it fixed.
 `-SNAPSHOT` sibling is how a multi-module project refers to itself between
 releases; banning it means no such project can build at all. Ranges, `LATEST`
 and `RELEASE` are still rejected — they make a build depend on when it ran.
+
+`requirePluginVersions` likewise accepts a `-SNAPSHOT` plugin, such as
+gaia's or inject's Maven plugin between their releases, except under the
+`release` profile, which bans it again.
 
 Shipping a release that depends on a snapshot is the real hazard, and
 `requireReleaseDeps` / `requireReleaseVersion` catch it under `-PperformRelease`,
